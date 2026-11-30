@@ -1,16 +1,12 @@
 # active-layer-thickness
 
-MATLAB functions for the thaw (or freeze) front depth X(t) in permafrost soil, from the one-dimensional Stefan problem with a time-varying boundary condition. The front position is found at each time step from the integral equation for heat conduction, with a fixed-point iteration.
+MATLAB functions for the depth of the thaw (or freeze) front in permafrost, from the 1-D Stefan problem with a boundary condition that changes in time.
 
-| file | boundary condition |
-|---|---|
-| `ALT_Ts.m` | surface temperature series `Ts` |
-| `ALT_G.m` | ground heat flux series `Q_0` |
+- `ALT_Ts.m` takes a surface temperature series.
+- `ALT_G.m` takes a ground heat flux series.
 
-Both functions take the soil thermal conductivity `k`, bulk density `rho_s`, specific heat `C_s`, ice content `theta_i`, ice density `rho_i`, latent heat of fusion `L`, and the time step `dt` (SI units). They return the front depth `X` and the heat flux at the front `Q_X`.
+Other inputs are the thermal conductivity `k`, bulk density `rho_s`, specific heat `C_s`, ice content `theta_i`, ice density `rho_i`, latent heat `L` and the time step `dt`, all in SI units. Both return the front depth `X` and the heat flux at the front `Q_X`.
 
-```matlab
-[X, Q_X] = ALT_Ts(Ts, k, rho_s, C_s, theta_i, rho_i, L, dt);
-```
+    [X, Q_X] = ALT_Ts(Ts, k, rho_s, C_s, theta_i, rho_i, L, dt);
 
-Reference: Jing, W., Wang, J., Ivanov, V., Sheshukov, A., Zhou, W., & Zhu, M. Prediction of freeze–thaw layer development in permafrost regions from time-varying surface temperature and heat flux. *Geophysical Research Letters*, in revision.
+Paper: Jing et al., Prediction of freeze-thaw layer development in permafrost regions from time-varying surface temperature and heat flux, Geophysical Research Letters (in revision).
